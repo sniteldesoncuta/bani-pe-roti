@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101f20" />
+  <meta name="description" content="Calculează cât te costă mașina pe lună, pe an și pe kilometru. Compară două mașini folosind costurile tale reale." />
+  <title>Bani pe Roți — cât te costă mașina, de fapt?</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="app-icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Bani pe Roți, pagina principală"><span class="brand-mark"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M4 19.5 8 11a5 5 0 0 1 4.5-2.8h14.2a5 5 0 0 1 4 2l5.8 7.3v4H4z"/><circle cx="11.5" cy="22" r="3"/><circle cx="30.5" cy="22" r="3"/><path d="m12 11 2.2-3h11.2l3.2 3"/></svg></span><span>Bani pe <b>Roți</b></span></a>
+    <nav aria-label="Navigare principală"><a href="#calculator">Calculator</a><a href="#metoda">Cum calculăm</a><a href="#intrebari">Întrebări</a></nav>
+    <button class="top-share" id="shareTop" type="button"><span aria-hidden="true">↗</span> Distribuie</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> CALCULATOR AUTO PERSONAL</p>
+        <h1>Cât te costă,<br /><em>de fapt, mașina?</em></h1>
+        <p class="hero-intro">Combustibilul e doar începutul. Pune toate cheltuielile într-un singur loc și vezi cât plătești lunar, anual și pentru fiecare kilometru.</p>
+        <div class="hero-actions"><a class="hero-cta" href="#calculator">Începe calculul <span>↓</span></a><button class="install-cta" id="installApp" type="button"><span aria-hidden="true">⇩</span> Instalează pe laptop</button></div>
+        <div class="hero-proof"><span class="proof-dot">✓</span> Gratuit · fără cont · calculele rămân în browserul tău</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="art-stamp">COST<br/>REAL</div>
+        <svg class="hero-car" viewBox="0 0 660 330" fill="none"><path d="m82 212 24-66c8-23 27-39 51-45l105-27c28-7 58-5 84 7l73 35 108 22c23 4 42 20 51 41l20 48v28H79z" fill="#b9ec78"/><path d="m176 108 91-25c23-6 48-5 70 5l64 32H151z" fill="#243937"/><path d="m279 89-25 31h133l-57-28c-16-7-34-8-51-3Z" fill="#749084"/><path d="M151 127h258" stroke="#d7f6a8" stroke-width="5"/><path d="m84 213 54-3m451 0 26 6" stroke="#f7f4e9" stroke-width="8" stroke-linecap="round"/><circle cx="180" cy="242" r="40" fill="#101f20"/><circle cx="180" cy="242" r="20" fill="#d5ddca"/><circle cx="180" cy="242" r="8" fill="#708078"/><circle cx="526" cy="242" r="40" fill="#101f20"/><circle cx="526" cy="242" r="20" fill="#d5ddca"/><circle cx="526" cy="242" r="8" fill="#708078"/><path d="m288 179 78 1" stroke="#759a5a" stroke-width="5" stroke-linecap="round"/><path d="M113 195c7-21 25-35 47-39" stroke="#d7f6a8" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="art-note note-one"><span>01</span> COSTURI COMPLETE</div><div class="art-note note-two">MAI PUȚINE<br/>SURPRIZE <b>↗</b></div>
+        <div class="art-bottom"><span>RO</span><span>LEI · KM · LITRI</span></div>
+      </div>
+      <div class="hero-scroll">DERULEAZĂ PENTRU CALCULATOR <span>↓</span></div>
+    </section>
+
+    <section class="calculator-section" id="calculator">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">01 / DATELE TALE</p><h2>Completează costurile</h2></div><p>Schimbă valorile cu cifrele tale. Estimarea se actualizează pe loc.</p></div>
+      <div class="main-grid">
+        <form id="carForm" class="form-card" autocomplete="off">
+          <div class="currency-setting"><div><strong>Moneda calculatorului</strong><small>Valorile se convertesc automat la cursul de referință.</small></div><label class="currency-select-wrap" for="currencySelect"><span>MONEDĂ</span><select id="currencySelect" aria-label="Alege moneda"><option value="RON">Lei · RON</option><option value="EUR" disabled>Euro · EUR</option><option value="GBP" disabled>Lire · GBP</option><option value="USD" disabled>Dolari · USD</option></select></label><p class="rate-status" id="rateStatus" role="status">Se încarcă ratele de conversie…</p></div>
+          <div class="form-section">
+            <div class="form-section-title"><span class="section-num">A</span><div><h3>Mașina și utilizarea</h3><p>Ce conduci și cât mergi într-un an obișnuit?</p></div></div>
+            <div class="field-grid">
+              <label class="field wide"><span>Numele mașinii <small>opțional</small></span><input name="name" type="text" maxlength="36" value="Mașina mea" placeholder="Ex.: Golf 7 1.6 TDI" /></label>
+              <label class="field"><span>Preț de cumpărare</span><span class="input-wrap"><input name="purchase" type="number" min="0" step="500" value="75000" inputmode="decimal" /><b>lei</b></span></label>
+              <label class="field"><span>Valoare estimată la vânzare</span><span class="input-wrap"><input name="resale" type="number" min="0" step="500" value="40000" inputmode="decimal" /><b>lei</b></span></label>
+              <label class="field"><span>Perioada deținere</span><span class="input-wrap"><input name="years" type="number" min="1" max="20" step="1" value="5" inputmode="numeric" /><b>ani</b></span></label>
+              <label class="field"><span>Kilometri parcurși pe an</span><span class="input-wrap"><input name="km" type="number" min="1" step="1000" value="15000" inputmode="numeric" /><b>km</b></span></label>
+              <label class="field"><span>Tip energie</span><select name="energy"><option value="litri">Benzină / Diesel / GPL</option><option value="kwh">Electricitate</option></select></label>
+              <label class="field"><span id="consumptionLabel" data-label="consumption">Consum mediu</span><span class="input-wrap"><input name="consumption" type="number" min="0" step="0.1" value="7.2" inputmode="decimal" /><b id="consumptionUnit" data-unit="consumption">L/100 km</b></span></label>
+              <label class="field"><span id="priceLabel" data-label="price">Preț combustibil</span><span class="input-wrap"><input name="unitPrice" type="number" min="0" step="0.01" value="7.25" inputmode="decimal" /><b id="priceUnit" data-unit="price">lei/L</b></span></label>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title"><span class="section-num">B</span><div><h3>Costuri pe an</h3><p>Introdu ce plătești sau lasă zero dacă nu se aplică.</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span>RCA</span><span class="input-wrap"><input name="rca" type="number" min="0" step="100" value="1800" inputmode="numeric" /><b>lei/an</b></span></label>
+              <label class="field"><span>Impozit + rovinietă</span><span class="input-wrap"><input name="tax" type="number" min="0" step="50" value="900" inputmode="numeric" /><b>lei/an</b></span></label>
+              <label class="field"><span>Revizii și reparații</span><span class="input-wrap"><input name="service" type="number" min="0" step="100" value="2200" inputmode="numeric" /><b>lei/an</b></span></label>
+              <label class="field"><span>Anvelope și schimb sezonier</span><span class="input-wrap"><input name="tires" type="number" min="0" step="100" value="800" inputmode="numeric" /><b>lei/an</b></span></label>
+              <label class="field"><span>Parcare</span><span class="input-wrap"><input name="parking" type="number" min="0" step="25" value="120" inputmode="numeric" /><b>lei/lună</b></span></label>
+              <label class="field"><span>Alte cheltuieli</span><span class="input-wrap"><input name="other" type="number" min="0" step="50" value="600" inputmode="numeric" /><b>lei/an</b></span></label>
+            </div>
+            <p class="form-hint"><span>i</span> Estimare orientativă. RCA-ul, taxele, service-ul și prețurile energiei diferă; introdu valorile tale reale.</p>
+          </div>
+          <div class="form-actions"><button class="button-outline" type="button" id="saveScenario"><span>＋</span> Salvează calculul</button><button class="button-quiet" type="reset" id="resetForm">Resetează</button></div>
+        </form>
+
+        <aside class="results-card" aria-live="polite">
+          <div class="result-top"><div><p class="eyebrow">REZULTATUL TĂU</p><h3 id="resultName">Mașina mea</h3></div><span class="live-pill"><i></i> LIVE</span></div>
+          <p class="result-caption">Cost total estimat / lună</p>
+          <div class="monthly-result"><strong id="monthlyTotal">—</strong><span>cost estimat pe lună</span></div>
+          <div class="key-metrics"><div><span>Pe an</span><strong id="annualTotal">—</strong></div><div><span>Pe kilometru</span><strong id="perKm">—</strong></div><div><span>În toată perioada</span><strong id="ownershipTotal">—</strong></div></div>
+          <div class="breakdown-head"><span>UNDE SE DUC BANII</span><button type="button" id="copySummary" aria-label="Copiază rezultatul">Copiază ↗</button></div>
+          <div class="breakdown-list" id="breakdown"></div>
+          <div class="result-foot"><span class="foot-icon">↗</span><p>Cea mai mare surpriză? <b id="biggestCost">—</b> poate costa mai mult decât crezi.</p></div>
+          <button class="button-primary full" id="shareResult" type="button">Trimite calculul <span>↗</span></button>
+        </aside>
+      </div>
+      <div class="save-drawer" id="savedArea" hidden><div class="saved-title"><div><p class="eyebrow dark-eyebrow">CALCULELE TALE</p><h3>Salvate pe dispozitivul acesta</h3></div><button id="closeSaved" type="button" aria-label="Închide">×</button></div><div class="saved-list" id="savedList"></div></div>
+    </section>
+
+    <section class="compare-section" id="comparatie">
+      <div class="compare-intro"><p class="eyebrow"><span></span> 02 / COMPARĂ</p><h2>Două mașini.<br/><em>Care te costă mai puțin?</em></h2><p>Compară mașina ta cu una pe care vrei s-o cumperi. Completezi costurile pentru ambele și vezi diferența anuală.</p><button class="button-light" id="toggleCompare" type="button">Adaugă a doua mașină <span>＋</span></button></div>
+      <div class="compare-panel" id="comparePanel" hidden>
+        <div class="compare-form-head"><span class="compare-badge">B</span><div><h3>Mașina de comparat</h3><p>Introdu datele celeilalte variante.</p></div><button type="button" id="hideCompare" class="icon-button" aria-label="Ascunde comparația">×</button></div>
+        <form id="compareForm" class="compare-form" autocomplete="off"></form>
+        <div class="comparison-result" id="comparisonResult"></div>
+      </div>
+      <div class="compare-art" aria-hidden="true"><span class="compare-orbit orbit-1"></span><span class="compare-orbit orbit-2"></span><svg viewBox="0 0 420 150" fill="none"><path d="m26 102 17-39c4-10 12-17 23-19l74-16c17-4 35-1 50 8l44 27 91 10c13 1 24 9 29 21l9 23H24z" fill="#bcf177"/><path d="m90 46 50-11c14-3 28-1 40 6l30 19H68z" fill="#263a37"/><circle cx="95" cy="119" r="23" fill="#111f20"/><circle cx="95" cy="119" r="11" fill="#e6e5d8"/><circle cx="313" cy="119" r="23" fill="#111f20"/><circle cx="313" cy="119" r="11" fill="#e6e5d8"/><path d="M22 126h375" stroke="#78935f" stroke-width="2" stroke-dasharray="5 8"/></svg><span class="car-tag tag-a">MAȘINA A</span><span class="car-tag tag-b">MAȘINA B</span></div>
+    </section>
+
+    <section class="method-section" id="metoda">
+      <div class="section-heading"><div><p class="eyebrow dark-eyebrow">03 / FĂRĂ FORMULE ASCUNSE</p><h2>Ce intră în calcul?</h2></div><p>Costurile pe care le simți în buget, puse pe aceeași măsură.</p></div>
+      <div class="method-grid">
+        <article class="method-card"><span class="method-icon">↘</span><h3>Deprecierea</h3><p>Diferența dintre prețul de cumpărare și valoarea estimată la vânzare, împărțită la anii de utilizare.</p><small>(Cumpărare − revânzare) ÷ ani</small></article>
+        <article class="method-card"><span class="method-icon">⌁</span><h3>Energie</h3><p>Kilometrii anuali, consumul mediu și prețul introdus de tine. Poți alege litri sau electricitate.</p><small>km/an × consum × preț</small></article>
+        <article class="method-card"><span class="method-icon">＋</span><h3>Cheltuieli anuale</h3><p>RCA, taxe, revizii, anvelope, parcare și orice costuri vrei să adaugi în estimare.</p><small>Valorile tale, editabile</small></article>
+      </div>
+      <p class="method-note"><span>ⓘ</span> Rezultatele sunt estimări personale, nu oferte de asigurare sau consultanță financiară. Nu folosim tarife oficiale prestabilite; tu introduci valorile relevante pentru situația ta.</p>
+    </section>
+
+    <article class="guide-section" id="ghid">
+      <div class="guide-label"><span>GHID PRACTIC</span><span>04 / COSTUL UNEI MAȘINI</span></div>
+      <div class="guide-content"><h2>Prețul din anunț<br/>nu e costul final.</h2><p class="guide-lead">Două mașini cu prețuri apropiate pot cere bugete foarte diferite după ce le conduci câțiva ani. Ca să compari corect, pune pe aceeași foaie cheltuielile previzibile, nu doar suma pe care o dai la cumpărare.</p>
+        <div class="guide-columns"><div><h3>Împarte costurile în trei grupe</h3><p><b>Folosire:</b> combustibilul sau energia, calculată din kilometrii pe care chiar îi faci. <b>Obligații:</b> RCA, impozit și rovinietă, introduse din valorile tale. <b>Întreținere:</b> service, anvelope, parcare și reparații neplanificate. Pentru comparație, transformă cheltuielile lunare în valori anuale sau invers.</p></div><div><h3>Include și deprecierea</h3><p>O mașină cumpărată cu 80.000 lei și estimată la 45.000 lei după cinci ani a pierdut 35.000 lei din valoarea ei în perioada respectivă. Calculatorul împarte diferența la numărul de ani și o adaugă la costul anual. Este o estimare: prețul real de revânzare depinde de starea mașinii, kilometraj și piață.</p></div><div><h3>Compară aceeași utilizare</h3><p>Folosește aceiași kilometri pe an și aceeași perioadă pentru ambele variante. La o electrică, introdu consumul în kWh la 100 km și un preț mediu realist pentru felul în care încarci. La una pe combustibil, folosește un consum apropiat de traseele tale, nu doar cifra optimistă din catalog.</p></div></div>
+        <p class="guide-endnote">Scopul calculului nu este să ghicească următoarea factură, ci să facă ipotezele vizibile. Schimbă valorile, salvează variantele și compară scenarii cu aceleași reguli.</p>
+      </div>
+    </article>
+
+    <section class="faq-section" id="intrebari">
+      <div class="faq-heading"><p class="eyebrow dark-eyebrow">04 / ÎNTREBĂRI RAPIDE</p><h2>Înainte să pornești</h2></div>
+      <div class="faq-list">
+        <details><summary>Calculatorul salvează date despre mine?</summary><p>Nu cerem cont și nu trimitem valorile introduse pe un server. Dacă alegi să salvezi un calcul, acesta rămâne în memoria locală a browserului tău. Linkul de distribuire conține valorile calculului, ca să poată fi refăcut de destinatar.</p></details>
+        <details><summary>De unde vin prețurile?</summary><p>Nu preluăm automat tarife de la asiguratori, benzinării sau autorități. Completează prețurile și cheltuielile pe care le plătești tu pentru o estimare relevantă.</p></details>
+        <details><summary>De ce includem deprecierea?</summary><p>Prețul de cumpărare nu dispare în întregime: o parte se recuperează când vinzi mașina. Calculatorul împarte diferența dintre cele două valori pe perioada în care o folosești.</p></details>
+        <details><summary>Pot compara o mașină electrică și una pe combustibil?</summary><p>Da. Pentru fiecare mașină alegi separat tipul de energie, consumul și prețul pe litru sau kWh.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M4 19.5 8 11a5 5 0 0 1 4.5-2.8h14.2a5 5 0 0 1 4 2l5.8 7.3v4H4z"/><circle cx="11.5" cy="22" r="3"/><circle cx="30.5" cy="22" r="3"/><path d="m12 11 2.2-3h11.2l3.2 3"/></svg></span><span>Bani pe <b>Roți</b></span></a><p>Un calcul mai clar pentru drumurile tale.</p><div class="footer-links"><a href="privacy.html">Confidențialitate</a><a href="#metoda">Metodă de calcul</a><span>© <span id="yearNow"></span> Bani pe Roți</span></div></footer>
+  <dialog class="install-dialog" id="installDialog"><button class="install-close" id="closeInstall" type="button" aria-label="Închide">×</button><p class="eyebrow dark-eyebrow">APLICAȚIE PENTRU LAPTOP</p><h2>Adaugă Bani pe Roți</h2><p class="install-lead">Se instalează ca aplicație web, fără fișier de instalare sau App Store.</p><div class="install-instructions"><section><b>Safari pe Mac</b><p>Deschide meniul <strong>File</strong> și alege <strong>Add to Dock</strong>. Aplicația apare în Dock și în Applications. Disponibil pe macOS Sonoma 14 sau mai nou.</p></section><section><b>Chrome</b><p>Deschide meniul <strong>⋮</strong>, apoi <strong>Cast, save and share → Install page as app</strong>.</p></section></div><p class="install-footnote">Deschide aplicația o dată cât ești online. Apoi calculatorul și cursurile salvate pot fi folosite offline.</p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
